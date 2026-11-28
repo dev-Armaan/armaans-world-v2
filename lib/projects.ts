@@ -1252,7 +1252,7 @@ const orderedSlugs = [
   ...Object.keys(projectsData).filter((slug) => !experienceOrder.includes(slug)),
 ];
 
-const featuredSlugs = ["shopify", "watched", "arxivisual", "cagefantasy", "ford", "baba"];
+const featuredSlugs = ["watched", "shopify", "arxivisual", "cagefantasy", "ford", "baba"];
 
 const toEntry = (slug: string): ProjectEntry => ({ slug, ...projectsData[slug] });
 

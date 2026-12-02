@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import nameData from "@/lib/collage/name.json"
-import { NAME_LAYOUT, POOL, planIntro, type Keyframe, type Settle } from "@/lib/collage/intro-timeline"
+import { NAME_LAYOUT, POOL, planIntro, type Keyframe } from "@/lib/collage/intro-timeline"
 
 const LETTERS = nameData.tiles.length
 const LIFT = "drop-shadow(0 1.4em 1.2em rgba(0,0,0,.55)) drop-shadow(0 .3em .3em rgba(0,0,0,.5))"
 const FLAT = "drop-shadow(0 .5em .5em rgba(0,0,0,.5)) drop-shadow(0 .15em .15em rgba(0,0,0,.45))"
-const GLIDE_MS = 650
+const GLIDE_MS = 560
 
 const markSeen = () => document.documentElement.setAttribute("data-intro-seen", "")
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
@@ -167,9 +167,9 @@ export default function Intro({ onHandoff, onDone }: { onHandoff: () => void; on
 
     ready.then(() => {
       if (finished || !comp.current) return
-      // dev only: ?settle=wave&seed=42 previews other ways of landing the letters
-      const params = process.env.NODE_ENV === "development" ? new URLSearchParams(window.location.search) : null
-      const plan = planIntro(Number(params?.get("seed")) || undefined, (params?.get("settle") as Settle | null) ?? undefined)
+      // dev only: ?seed=42 replays the same intro, for comparing renders
+      const seed = process.env.NODE_ENV === "development" ? Number(new URLSearchParams(window.location.search).get("seed")) : 0
+      const plan = planIntro(seed || undefined)
       const W = window.innerWidth
       const H = window.innerHeight
       const wide = W > 760

@@ -452,7 +452,7 @@ html:not([data-intro-seen]) [data-collage-name],
 }
 .collage.is-ready [data-arrive] {
   animation: collage-slap 0.5s steps(1, end) backwards;
-  animation-delay: calc(var(--k) * 140ms + 80ms);
+  animation-delay: calc(var(--k) * 95ms + 40ms);
 }
 @keyframes collage-slap {
   0% { opacity: 0; }

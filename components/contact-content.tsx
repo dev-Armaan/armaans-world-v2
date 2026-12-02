@@ -3,6 +3,7 @@
 import { useState } from "react"
 import PaperStrip from "@/components/collage/paper-strip"
 import RansomNote from "@/components/collage/ransom-note"
+import Postcards from "@/components/collage/postcards"
 import { email, socials } from "@/lib/site"
 
 const channels = [
@@ -36,24 +37,27 @@ export default function ContactContent() {
         </a>
       </header>
 
-      <ul className="channels">
-        {channels.map(({ label, handle, href }) => {
-          const external = href.startsWith("http")
-          return (
-            <li key={label}>
-              <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
-                <span>{label}</span>
-                <span>{handle}</span>
-              </a>
-              {label === "email" && (
-                <button type="button" onClick={copyEmail} aria-live="polite">
-                  {copied ? "copied" : "copy"}
-                </button>
-              )}
-            </li>
-          )
-        })}
-      </ul>
+      <div className="contact-body">
+        <ul className="channels">
+          {channels.map(({ label, handle, href }) => {
+            const external = href.startsWith("http")
+            return (
+              <li key={label}>
+                <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+                  <span>{label}</span>
+                  <span>{handle}</span>
+                </a>
+                {label === "email" && (
+                  <button type="button" onClick={copyEmail} aria-live="polite">
+                    {copied ? "copied" : "copy"}
+                  </button>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        <Postcards />
+      </div>
     </div>
   )
 }

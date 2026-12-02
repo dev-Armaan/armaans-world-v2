@@ -1,5 +1,5 @@
 // Generates the intro: letters arrive one at a time, flicker through typefaces, cases, papers,
-// ink colours and sizes, then all stop together on the README layout. Every frame is planned
+// ink colours and sizes, then come to rest on the README layout. Every frame is planned
 // up front on a 24fps grid, knowing what the other letters show, so no two letters ever share
 // a typeface and neighbouring cutouts never share a paper.
 import nameData from "./name.json"
@@ -159,21 +159,51 @@ function flicker(R: Rng, i: number, prev: Look | null, others: Look[], left: Loo
 
 export type Intro = { letters: Keyframe[][]; stopAt: number; exit: number }
 
-export function planIntro(seed = Date.now() % 100000): Intro {
+/**
+ * How the letters come to rest:
+ * - together: every letter lands on the same frame
+ * - wave: each flickers for about the same time, so they land in reading order, a beat apart
+ * - scatter: they land one by one in a random order, evenly paced
+ * - slowdown: like scatter, but each letter's flicker slows as it nears its landing, like a reel
+ */
+export type Settle = "together" | "wave" | "scatter" | "slowdown"
+
+export function planIntro(seed = Date.now() % 100000, settle: Settle = "together"): Intro {
   const R = rng(seed)
   const T = TIMING
   const n = TILES.length
   const appear = TILES.map((_, i) => T.first + i * T.step + (WORD_OF[i] ? T.wordGap : 0))
-  const stopAt = appear[n - 1] + T.flickerOn
   const q = (t: number) => Math.round(t / FRAME)
-  const ap = appear.map(q), lk = q(stopAt)
+  const ap = appear.map(q)
+  const last = appear[n - 1]
+  // the frame each letter lands on
+  let lock: number[]
+  if (settle === "wave") {
+    lock = appear.map((a) => q(a + 1150) + R.pick([-1, 0, 0, 1]))
+  } else if (settle === "scatter" || settle === "slowdown") {
+    const order = TILES.map((_, i) => i).sort(() => R() - 0.5)
+    const from = last + (settle === "slowdown" ? 260 : 180)
+    const span = settle === "slowdown" ? 1050 : 900
+    lock = Array(n).fill(0)
+    order.forEach((i, k) => {
+      const p = k / (n - 1)
+      // slowdown lands the first few far apart and the rest close together, like reels running down
+      const at = from + span * (settle === "slowdown" ? 1 - (1 - p) ** 1.6 : p)
+      lock[i] = q(at) + (k && k < n - 1 ? R.pick([-1, 0, 1]) : 0)
+    })
+  } else {
+    lock = Array(n).fill(q(last + T.flickerOn))
+  }
+  const lk = Math.max(...lock)
   const next = [...ap]
   const cur: (Look | null)[] = Array(n).fill(null)
   const out: Keyframe[][] = Array.from({ length: n }, () => [])
   const seen = new Set<number>()
   for (let k = 0; k < lk; k++) {
+    // a letter that has landed shows its final cutout, so the others steer clear of its face and paper
+    for (let i = 0; i < n; i++) if (k === lock[i]) cur[i] = finalLook(i)
     const due: number[] = []
-    for (let i = 0; i < n; i++) if (k >= ap[i] && k >= next[i]) due.push(i)
+    for (let i = 0; i < n; i++) if (k < lock[i] && k >= ap[i] && k >= next[i]) due.push(i)
     due.sort(() => R() - 0.5)
     for (const i of due) {
       const others = cur.filter((c, j): c is Look => j !== i && !!c)
@@ -184,21 +214,23 @@ export function planIntro(seed = Date.now() % 100000): Intro {
       out[i].push({ t: k * FRAME, ...look })
       // after the slap frame, the same look settles flat
       if (arriving) out[i].push({ t: (k + 1) * FRAME, ...look, scale: 1, lift: false, z: 5 })
-      next[i] = k + R.pick([2, 2, 3, 3, 3])
+      const left = lock[i] - k
+      next[i] = k + (settle === "slowdown" && left < 8 ? R.pick([4, 5]) : settle === "slowdown" && left < 16 ? R.pick([3, 4]) : R.pick([2, 2, 3, 3, 3]))
     }
   }
-  const lockT = lk * FRAME
   const letters = out.map((st, i) => {
     const fin = finalLook(i)
+    const at = lock[i] * FRAME
     return [
       { t: 0, ...fin, hidden: true },
       ...st,
-      { t: lockT, ...fin, scale: R.range(1.03, 1.06), lift: true, z: 30 },
-      { t: lockT + 2 * FRAME, ...fin, scale: 1.01 },
-      { t: lockT + 3 * FRAME, ...fin },
+      { t: at, ...fin, scale: R.range(1.03, 1.06), lift: true, z: 30 },
+      { t: at + 2 * FRAME, ...fin, scale: 1.01 },
+      { t: at + 3 * FRAME, ...fin },
     ]
   })
-  return { letters, stopAt: lockT, exit: lockT + 3 * FRAME + T.hold }
+  const stopAt = lk * FRAME
+  return { letters, stopAt, exit: stopAt + 3 * FRAME + T.hold }
 }
 
 export const NAME_LAYOUT = {

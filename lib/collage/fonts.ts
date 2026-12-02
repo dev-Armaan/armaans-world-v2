@@ -26,7 +26,7 @@ export const instrument = localFont({ src: "../../assets/fonts/collage/instrumen
 export const alfa = localFont({ src: "../../assets/fonts/collage/alfa-slab-one.woff2", weight: "400", variable: "--face-alfa", display: "swap", preload: false })
 export const anton = localFont({ src: "../../assets/fonts/collage/anton.woff2", weight: "400", variable: "--face-anton", display: "swap", preload: false })
 export const fredoka = localFont({ src: "../../assets/fonts/collage/fredoka-700.woff2", weight: "700", variable: "--face-fredoka", display: "swap", preload: false })
-// watched.earth's own label face, at its heaviest
-export const martian = localFont({ src: "../../assets/fonts/collage/martian-mono-800.woff2", weight: "800", variable: "--face-martian", display: "swap", preload: false })
+// watched.earth's logo face
+export const serif = localFont({ src: "../../assets/fonts/collage/instrument-serif-400.woff2", weight: "400", variable: "--face-serif", display: "swap", preload: false })
 
-export const fontVariables = [schibsted, courier, doto, bodoni, instrument, alfa, anton, fredoka, martian].map((f) => f.variable).join(" ")
+export const fontVariables = [schibsted, courier, doto, bodoni, instrument, alfa, anton, fredoka, serif].map((f) => f.variable).join(" ")

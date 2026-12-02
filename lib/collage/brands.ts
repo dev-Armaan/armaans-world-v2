@@ -9,13 +9,15 @@ export type BrandColors = {
   ink: string
   /** its name set straight on the dark desk, as in the work list */
   text: string
+  /** a different ink for the full stop in its name, as in its logo */
+  dot?: string
 }
 
-type Swatch = { paper: string; ink: string; accent?: string }
+type Swatch = { paper: string; ink: string; accent?: string; dot?: string }
 
 const SWATCHES: Record<string, Swatch> = {
   shopify: { paper: "#95BF47", ink: "#0B0B0B" }, // the shopping bag
-  watched: { paper: "#FF6A1A", ink: "#07080A" }, // watched.earth's "signal" orange on its night ink
+  watched: { paper: "#07080A", ink: "#ECE8E0", accent: "#FF6A1A", dot: "#FF6A1A" }, // the logo: bone serif on night ink, with a signal-orange full stop
   ford: { paper: "#003478", ink: "#FFFFFF" }, // the blue oval
   arxivisual: { paper: "#B31B1B", ink: "#FFFFFF" }, // arXiv red
   cagefantasy: { paper: "#0D1014", ink: "#D73A31", accent: "#EB5148" }, // red corner, night card
@@ -85,7 +87,7 @@ function readableOnDesk(hex: string) {
 
 export function brandOf(slug: string): BrandColors {
   const s = SWATCHES[slug] ?? FALLBACK
-  return { paper: s.paper, ink: s.ink, text: readableOnDesk(s.accent ?? s.paper) }
+  return { paper: s.paper, ink: s.ink, text: readableOnDesk(s.accent ?? s.paper), ...(s.dot && { dot: s.dot }) }
 }
 
 /** Torn paper shows its core: near-white fibres on dark stock, a paler shade of light stock */

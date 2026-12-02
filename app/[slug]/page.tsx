@@ -78,14 +78,14 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
     const { face, text } = variantOf(p.slug);
     return { slug: p.slug, title: p.shortTitle ?? p.title, face, color: text };
   };
-  const { face, paper, ink } = variantOf(slug);
+  const { face, paper, ink, dot } = variantOf(slug);
 
   return (
     <ExperienceDetailContent
       project={project}
       title={project.shortTitle ?? project.title}
       face={face}
-      colors={{ paper, ink }}
+      colors={{ paper, ink, dot }}
       previous={link(previous)}
       next={link(next)}
     />

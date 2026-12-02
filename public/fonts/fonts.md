@@ -6,7 +6,7 @@ Site (`assets/fonts/collage`, loaded with `next/font/local` in `lib/collage/font
 
 - Schibsted Grotesk 400/500/700 for text
 - Courier Prime 400 for typed labels
-- One face per project, the way every letter of the name comes from a different clipping: Doto, Bodoni Moda, Instrument Serif italic, Alfa Slab One, Anton, Fredoka, Martian Mono
+- One face per project, the way every letter of the name comes from a different clipping: Doto, Bodoni Moda, Instrument Serif italic, Alfa Slab One, Anton, Fredoka, Instrument Serif (upright, for watched.earth, after its logo)
 
 Intro (`public/collage/fonts`): 41 faces, each subset to the 16 letters the name needs (`AaRrMmNnGgUuPpTt`), about 4 KB apiece. They're declared and loaded by the intro itself, only on a first visit.
 

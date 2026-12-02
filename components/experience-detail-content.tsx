@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowLeft, Github, ExternalLink } from "lucide-react"
 import ZoomableImage from "@/components/zoomable-image"
 import PaperStrip from "@/components/collage/paper-strip"
+import Dotted from "@/components/collage/dotted"
 import { FACE_CSS, type Face } from "@/lib/collage/face-css"
 import type { ContentBlock, Project, YouTubeBlock } from "@/lib/projects"
 
@@ -83,7 +84,7 @@ interface ExperienceDetailContentProps {
   title: string
   face: Face
   /** the project's brand paper and ink */
-  colors: { paper: string; ink: string }
+  colors: { paper: string; ink: string; dot?: string }
   previous: ProjectLink | null
   next: ProjectLink | null
 }
@@ -108,7 +109,7 @@ export default function ExperienceDetailContent({ project, title, face, colors, 
             className="detail-title"
             style={{ fontSize: title.length <= 8 ? "clamp(44px, 6vw, 88px)" : title.length <= 14 ? "clamp(34px, 4.4vw, 64px)" : "clamp(28px, 3.4vw, 50px)" }}
           >
-            {title}
+            <Dotted text={title} dot={colors.dot} />
           </PaperStrip>
           <p className="detail-sub">{project.subtitle}</p>
           <div className="detail-meta">

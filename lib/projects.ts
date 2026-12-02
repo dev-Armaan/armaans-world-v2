@@ -1031,7 +1031,7 @@ export const projectsData: Record<string, Project> = {
     ],
   },
   codeninjas: {
-    title: "sensei & camp leader @ code ninjas",
+    title: "sensei @ code ninjas",
     subtitle: "developed curriculum & taught students",
     year: "2024",
     type: "job",

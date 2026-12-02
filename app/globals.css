@@ -654,10 +654,8 @@ html:not([data-intro-seen]) [data-collage-name],
 .press-cbc:focus-visible {
   transform: rotate(1deg) translateY(-2px);
 }
-.press-play {
-  font-size: 10px;
-  margin-right: 4px;
-  vertical-align: 1px;
+.press-arrow {
+  margin-left: 2px;
 }
 
 /* a message spelled out in cut-out letters */

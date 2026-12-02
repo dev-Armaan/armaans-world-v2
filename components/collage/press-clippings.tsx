@@ -11,8 +11,8 @@ const STORY = {
 }
 
 const CBC = {
-  href: "https://www.cbc.ca/player/play/video/9.7426784",
-  label: "CBC News video, 19 November 2026: UW student creates website that shows time-lapse satellite images",
+  href: "https://www.cbc.ca/news/canada/kitchener-waterloo/satellites-are-constantly-photographing-earth-a-waterloo-student-has-compiled-the-pictures-into-one-spot-9.7428257",
+  label: "CBC News, 21 November 2026: Satellites are constantly photographing Earth. A Waterloo student has compiled the pictures into one spot",
 }
 
 const tear = (seed: string, torn: string) => ({ clipPath: stripPolygon(seedOf(seed), torn).poly })
@@ -34,7 +34,7 @@ export default function PressClippings() {
       </a>
       <a href={CBC.href} target="_blank" rel="noopener noreferrer" className="press-cut press-cbc" aria-label={CBC.label}>
         <span className="press-sheet" aria-hidden="true" style={tear("cbc-clip", "r")}>
-          <span className="press-play">▶</span> cbc news
+          cbc news <span className="press-arrow">↗</span>
         </span>
       </a>
     </div>

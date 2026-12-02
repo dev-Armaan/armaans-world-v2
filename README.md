@@ -1,20 +1,20 @@
-# Armaan's World [v2] 🌎
+# Armaan's World [v2]
 
-visit [www.armaan.world](https://www.armaan.world/) to view the site.
+[www.armaan.world](https://www.armaan.world)
 
-This is the second interation of my portfolio website, built with a modern and clean user interface. It showcases my skills, past experiences, projects, and more, all in one place. The website is fully responsive and hosted on Vercel.
+![the intro](.github/readme/intro.gif)
 
-## Preview 👀
+my portfolio, cut out of magazines. the intro is a nod to the loki title sequence: my name flickers through 41 typefaces and scraps of paper, one letter at a time, until it lands on the same clippings as my github readme.
 
-https://github.com/user-attachments/assets/bee94d66-3d3a-48ae-9090-38ed302e393f
+![the homepage](.github/readme/home.jpg)
 
-## Tools & Technologies Used 🔧
+every project gets its brand's colours and, where i could match it, the font from its logo.
 
-* TypeScript (TS)
-* HTML/CSS
-* React
-* Node.js
-* Tailwind CSS
-* Next.js
-* EmailJS
-* Vite
+## run it
+
+```bash
+npm install
+npm run dev
+```
+
+fonts are open-licence and self-hosted, see [public/fonts/fonts.md](public/fonts/fonts.md).

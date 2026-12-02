@@ -7,7 +7,7 @@ const CARDS = [
   { src: "/postcards/san-francisco.webp", alt: "The Golden Gate Bridge at night", place: "san francisco", land: false, x: 128, y: 0, r: 4 },
   { src: "/postcards/waterloo.webp", alt: "Sunset over snowy Waterloo rooftops", place: "waterloo", land: true, x: 232, y: 128, r: -3 },
   { src: "/postcards/amsterdam.webp", alt: "Boats on an Amsterdam canal", place: "amsterdam", land: false, x: 300, y: 8, r: 7 },
-  { src: "/postcards/ufc.webp", alt: "Face-off at UFC Freedom 250", place: "ufc freedom 250", land: false, x: 420, y: 70, r: -5 },
+  { src: "/postcards/ufc.webp", alt: "Face-off at UFC Freedom 250 in Washington", place: "washington", land: false, x: 420, y: 70, r: -5 },
 ]
 
 export default function Postcards() {

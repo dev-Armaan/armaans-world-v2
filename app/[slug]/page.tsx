@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProjectSlugs, getProject, getAdjacentProjects } from "@/lib/projects";
 import ExperienceDetailContent from "@/components/experience-detail-content";
+import { variantOf } from "@/lib/collage/faces";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -72,7 +73,17 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
   }
 
   const { previous, next } = getAdjacentProjects(slug);
-  const link = (p: typeof previous) => (p ? { slug: p.slug, title: p.shortTitle ?? p.title } : null);
+  const link = (p: typeof previous) => (p ? { slug: p.slug, title: p.shortTitle ?? p.title, ...variantOf(p.slug) } : null);
+  const { face, paper } = variantOf(slug);
 
-  return <ExperienceDetailContent project={project} previous={link(previous)} next={link(next)} />;
+  return (
+    <ExperienceDetailContent
+      project={project}
+      title={project.shortTitle ?? project.title}
+      face={face}
+      paper={paper}
+      previous={link(previous)}
+      next={link(next)}
+    />
+  );
 }

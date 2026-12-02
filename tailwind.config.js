@@ -5,8 +5,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        "space-grotesk": ["var(--font-space-grotesk)"],
-        "dm-sans": ["var(--font-dm-sans)"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        typed: ["var(--font-typed)", "Courier New", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",

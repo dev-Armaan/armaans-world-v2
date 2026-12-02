@@ -1,8 +1,5 @@
-"use client"
-
-import { motion } from "framer-motion"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import PaperStrip from "@/components/collage/paper-strip"
 
 const skills = [
   { label: "languages", items: ["python", "java", "typescript", "go", "c++", "rust", "c", "c#", "kotlin", "swift", "sql", "javascript"] },
@@ -26,31 +23,23 @@ const roles = [
 
 export default function AboutContent() {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }} className="space-y-12">
-      <div className="space-y-6">
-        <h1 className="text-5xl md:text-6xl font-bold relative inline-block">
-          ABOUT
-          <motion.span
-            className="absolute -bottom-2 left-0 w-full h-1 bg-gold origin-left"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.2, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </h1>
-        <p className="text-white/90 max-w-2xl text-lg">constantly building my way in and out of trouble</p>
-      </div>
+    <div className="page">
+      <PaperStrip as="h1" seedText="about" face="bodoni" paper="blush" rot={1.5} torn="t" className="page-title">
+        about
+      </PaperStrip>
+      <p className="about-lede">constantly building my way in and out of trouble</p>
 
-      <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-16 md:gap-16">
-        <div className="space-y-16">
-          <section className="space-y-6">
-            <h2 className="text-2xl font-bold">BACKGROUND</h2>
-            <p className="text-white/80 leading-relaxed text-pretty">
+      <div className="about-grid">
+        <div>
+          <section>
+            <h2>background</h2>
+            <p>
               i&apos;ve been building software for 5 years, starting with simple web apps and slowly moving into
               machine learning, infrastructure, and systems work. the common thread isn&apos;t a specific domain,
               it&apos;s intentionally throwing myself into places where i&apos;m learning faster than i&apos;m
               comfortable with.
             </p>
-            <p className="text-white/80 leading-relaxed text-pretty">
+            <p>
               i gravitate toward fast-paced teams and high-ownership roles: student engineering teams, federal research
               groups, early-stage startups, and my own company. i like being slightly in over my head, taking on
               ambiguous problems, and using that discomfort as fuel to grow, learn as much as i can, and keep leveling
@@ -58,58 +47,39 @@ export default function AboutContent() {
             </p>
           </section>
 
-          <section className="space-y-6">
-            <h2 className="text-2xl font-bold">SKILLS</h2>
-            <dl className="divide-y divide-white/10 border-y border-white/10">
+          <section className="mt-14">
+            <h2>skills</h2>
+            <dl className="skills">
               {skills.map(({ label, items }) => (
-                <div key={label} className="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-1 sm:gap-6 py-4">
-                  <dt className="text-xs uppercase tracking-[0.18em] text-white/45 sm:pt-1">{label}</dt>
-                  <dd className="text-white/85 leading-relaxed">{items.join(", ")}</dd>
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{items.join(", ")}</dd>
                 </div>
               ))}
             </dl>
           </section>
         </div>
 
-        <section className="space-y-6">
-          <h2 className="text-2xl font-bold">EXPERIENCE</h2>
-          <ol className="space-y-2">
-            {roles.map((role, index) => {
+        <section>
+          <h2>experience</h2>
+          <ol className="roles">
+            {roles.map((role) => {
               const body = (
                 <>
-                  <div className="text-white/50 text-sm tabular-nums">{role.period}</div>
-                  <h3 className="text-lg font-medium flex items-center gap-2">
-                    {role.title}
-                    {role.slug && (
-                      <ArrowUpRight className="h-4 w-4 text-white/0 transition-all duration-200 group-hover:text-gold group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    )}
-                  </h3>
-                  <p className="text-white/75">{role.company}</p>
+                  <span className="role-when">{role.period}</span>
+                  <span className="role-title">{role.title}</span>
+                  <span className="role-co">{role.company}</span>
                 </>
               )
-              const className =
-                "group block space-y-1 border-l-2 pl-4 py-2 transition-colors duration-200 " +
-                (index === 0 ? "border-gold" : "border-white/20")
               return (
-                <motion.li
-                  key={`${role.company}-${role.period}`}
-                  initial={{ opacity: 0, x: 12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.15 + 0.05 * index, duration: 0.4 }}
-                >
-                  {role.slug ? (
-                    <Link href={`/${role.slug}`} className={`${className} hover:border-gold`}>
-                      {body}
-                    </Link>
-                  ) : (
-                    <div className={className}>{body}</div>
-                  )}
-                </motion.li>
+                <li key={`${role.company}-${role.period}`}>
+                  {role.slug ? <Link href={`/${role.slug}`}>{body}</Link> : <div className="role">{body}</div>}
+                </li>
               )
             })}
           </ol>
         </section>
       </div>
-    </motion.div>
+    </div>
   )
 }

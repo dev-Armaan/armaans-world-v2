@@ -3,38 +3,37 @@
 import { email, socials, OPEN_COMMAND_MENU } from "@/lib/site"
 
 const links = [
+  { label: "email", href: `mailto:${email}` },
   { label: "github", href: socials.github.href },
   { label: "linkedin", href: socials.linkedin.href },
   { label: "x", href: socials.x.href },
-  { label: "email", href: `mailto:${email}` },
+  { label: "resume", href: "/resume" },
 ]
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-32 mb-10 pt-6 border-t border-white/10 flex flex-col-reverse gap-4 md:flex-row md:items-center md:justify-between text-sm text-white/50">
-      <span>© {new Date().getFullYear()} armaan gupta</span>
-
-      <div className="flex items-center gap-6">
-        {links.map(({ label, href }) => (
-          <a
-            key={label}
-            href={href}
-            target={href.startsWith("http") ? "_blank" : undefined}
-            rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-            className="hover:text-white transition-colors"
-          >
-            {label}
-          </a>
-        ))}
+    <footer className="site-foot">
+      <span className="foot-links">
+        {links.map(({ label, href }) => {
+          const external = href.startsWith("http")
+          return (
+            <a key={label} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+              {label}
+            </a>
+          )
+        })}
+      </span>
+      <span className="foot-links">
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_MENU))}
-          className="hidden md:inline-flex items-center gap-1.5 hover:text-white transition-colors"
+          className="hidden md:inline-flex items-center gap-2"
           aria-label="Open command menu"
         >
-          <kbd className="font-dm-sans text-[11px] leading-none px-1.5 py-1 rounded border border-white/15">⌘K</kbd>
+          <kbd>⌘K</kbd>
         </button>
-      </div>
+        <span>armaan gupta, {new Date().getFullYear()}</span>
+      </span>
     </footer>
   )
 }

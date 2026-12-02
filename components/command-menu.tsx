@@ -60,7 +60,7 @@ export default function CommandMenu({ experiences }: { experiences: CommandMenuE
       label="Command menu"
       loop
       overlayClassName="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
-      contentClassName="fixed z-50 left-1/2 top-[18vh] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-white/10 bg-neutral-950 shadow-2xl"
+      contentClassName="fixed z-50 left-1/2 top-[18vh] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-white/10 bg-[#1f1d1b] shadow-2xl"
     >
       <DialogTitle className="sr-only">Command menu</DialogTitle>
       <Command.Input

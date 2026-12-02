@@ -1,37 +1,38 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
-import ScrambleText from "@/components/scramble-text"
+import PaperStrip from "@/components/collage/paper-strip"
+import type { Face } from "@/lib/collage/face-css"
 
 export const metadata: Metadata = {
   title: "Not found",
   robots: { index: false },
 }
 
+// "Lost", cut out letter by letter from four different magazines
+const LETTERS: [string, Face, string, number][] = [
+  ["L", "bodoni", "cream", -3],
+  ["o", "fredoka", "red", 2],
+  ["s", "alfa", "mustard", -1.5],
+  ["t", "instri", "navy", 3],
+]
+
 export default function NotFound() {
   return (
-    <div className="min-h-[60vh] flex flex-col justify-center space-y-8">
-      <div className="text-sm text-gold tracking-[0.2em] font-medium">404</div>
-      <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-        <ScrambleText text="UNCHARTED" />
+    <div className="page flex flex-col justify-center min-h-[60vh]">
+      <h1 className="lost" aria-label="Lost">
+        {LETTERS.map(([ch, face, paper, rot]) => (
+          <PaperStrip key={ch} seedText={`lost-${ch}`} face={face} paper={paper} rot={rot} torn={ch === "o" ? "tb" : ""}>
+            {ch}
+          </PaperStrip>
+        ))}
       </h1>
-      <p className="text-white/70 text-lg max-w-md">
-        this corner of the world hasn&apos;t been built yet.
-      </p>
-      <div className="flex items-center gap-8 pt-2">
-        <Link
-          href="/"
-          className="group inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-white/60 hover:text-white transition-colors"
-        >
+      <p className="page-lede">this page fell out of the collage.</p>
+      <div className="flex gap-4 mt-10">
+        <Link href="/" className="tag">
           back home
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
-        <Link
-          href="/experiences"
-          className="group inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-white/60 hover:text-white transition-colors"
-        >
-          see experiences
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <Link href="/experiences" className="tag tag-dark">
+          see the work
         </Link>
       </div>
     </div>

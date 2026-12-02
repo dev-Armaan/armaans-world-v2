@@ -1,8 +1,15 @@
 # Fonts
 
-Fonts are self-hosted from `assets/fonts` via `next/font/local` in `app/layout.tsx`, so builds never fetch from Google Fonts:
+Everything is self-hosted, so builds never fetch from Google Fonts. All faces are free Google Fonts (OFL), downloaded as Latin subsets.
 
-- Space Grotesk 700 for headings
-- DM Sans 400 and 500 for body text
+Site (`assets/fonts/collage`, loaded with `next/font/local` in `lib/collage/fonts.ts`):
 
-The `.woff` copies are used by the generated Open Graph image (`app/opengraph-image.tsx`), which can't read `.woff2`.
+- Schibsted Grotesk 400/500/700 for text
+- Courier Prime 400 for typed labels
+- One face per project, the way every letter of the name comes from a different clipping: Doto, Bodoni Moda, Instrument Serif italic, Alfa Slab One, Anton, Fredoka
+
+Intro (`public/collage/fonts`): 41 faces, each subset to the 16 letters the name needs (`AaRrMmNnGgUuPpTt`), about 4 KB apiece. They're declared and loaded by the intro itself, only on a first visit.
+
+The name's final letterforms aren't a font: they're traced from the README banner (`public/collage/glyphs`).
+
+The older `.woff` files in `assets/fonts` are still used by the generated Open Graph images (`lib/og.ts`), which can't read `.woff2`.

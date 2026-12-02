@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ExperiencesContent from "@/components/experiences-content";
-import { getExperiences, getStartYear } from "@/lib/projects";
+import { getExperiences } from "@/lib/projects";
+import { variantOf } from "@/lib/collage/faces";
 
 export const metadata: Metadata = {
   title: "Experiences",
@@ -42,12 +43,11 @@ export default function Experiences() {
     slug: p.slug,
     title: p.shortTitle ?? p.title,
     summary: p.summary,
-    stat: p.stat ?? null,
-    tags: p.tags,
     type: p.type,
-    year: getStartYear(p),
+    year: p.year.split("–")[0].trim(),
     image: p.cardImage ?? p.image,
     imageFit: p.imageFit ?? "cover",
+    ...variantOf(p.slug),
   }));
 
   return <ExperiencesContent experiences={experiences} />;

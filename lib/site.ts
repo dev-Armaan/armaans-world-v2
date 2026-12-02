@@ -7,10 +7,10 @@ export const socials = {
 };
 
 export const pages = [
-  { path: "/", label: "HOME" },
-  { path: "/experiences", label: "EXPERIENCES" },
-  { path: "/about", label: "ABOUT" },
-  { path: "/contact", label: "CONTACT" },
+  { path: "/", label: "home" },
+  { path: "/experiences", label: "work" },
+  { path: "/about", label: "about" },
+  { path: "/contact", label: "contact" },
 ];
 
 // Fired by anything that wants to open the ⌘K menu

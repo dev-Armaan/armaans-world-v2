@@ -1,183 +1,74 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
-import { useState, useEffect } from "react"
-import EntryAnimation from "@/components/entry-animation"
-import BinaryGlobe from "@/components/binary-globe"
-import { socials } from "@/lib/site"
+import { useState, type CSSProperties } from "react"
+import strips from "@/lib/collage/strips.json"
+import nameData from "@/lib/collage/name.json"
+import Intro from "@/components/collage/intro"
+import RansomName from "@/components/collage/ransom-name"
+import CollageStrip from "@/components/collage/collage-strip"
+import PaperStrip from "@/components/collage/paper-strip"
 
-export type FeaturedProject = {
-  slug: string
-  title: string
-  summary: string
-  stat: string | null
-  year: string
-  type: string
-  image: string
-  imageFit: "cover" | "contain"
-}
+export type FeaturedProject = { slug: string; title: string; year: string; stat: string | null }
 
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-}
+const { sheet } = strips
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-}
-
-const heroLinks = [
-  { label: "github", href: socials.github.href, external: true },
-  { label: "linkedin", href: socials.linkedin.href, external: true },
-]
-
+// The homepage is one sheet from the same collage as the name: each project is a word cut from
+// a different magazine, pasted around it. After the intro hands the name over, the strips are
+// slapped down one at a time.
 export default function HomeContent({ featured }: { featured: FeaturedProject[] }) {
-  const [ready, setReady] = useState(false)
-  const [globeSize, setGlobeSize] = useState(320)
-
-  useEffect(() => {
-    const updateGlobeSize = () => {
-      setGlobeSize(window.innerWidth < 768 ? 220 : 320)
-    }
-    updateGlobeSize()
-    window.addEventListener("resize", updateGlobeSize)
-    return () => window.removeEventListener("resize", updateGlobeSize)
-  }, [])
+  const [stage, setStage] = useState<"intro" | "handoff" | "ready" | "static">("intro")
+  const bySlug = Object.fromEntries(featured.map((p) => [p.slug, p]))
 
   return (
     <>
-      <EntryAnimation onComplete={() => setReady(true)} />
+      <Intro
+        onHandoff={() => setStage((s) => (s === "intro" ? "handoff" : s))}
+        onDone={(played) => setStage(played ? "ready" : "static")}
+      />
 
-      <motion.div
-        className="flex flex-col space-y-24 md:space-y-28"
-        initial="hidden"
-        animate={ready ? "show" : "hidden"}
-        variants={container}
-      >
-        <motion.section variants={item} data-reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div>
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight">
-                ARMAAN
-                <br />
-                <span className="inline-block relative">
-                  GUPTA
-                  <motion.span
-                    className="absolute -bottom-2 left-0 w-full h-1 bg-gold origin-left"
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: ready ? 1 : 0 }}
-                    transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                </span>
-              </h1>
-              <p className="text-base font-dm-sans text-white/90 leading-relaxed max-w-2xl mt-8">
-                studying cs + ai @ <strong className="font-medium text-white">uwaterloo</strong>
-                <br />
-                swe @ <strong className="font-medium text-white">shopify</strong>
-                <br />
-                looking for <strong className="font-medium text-white">summer 2027</strong> internships
-              </p>
+      <div className={`collage is-${stage}`} data-stage={stage}>
+        <div className="collage-sheet" style={{ "--sheet-w": sheet.w, "--sheet-h": sheet.h } as CSSProperties}>
+          <h1
+            className="collage-name"
+            style={{ left: `${(sheet.w - sheet.nameW) / 2}em`, top: `${sheet.nameTop}em`, "--name-k": sheet.nameW / nameData.boxWide.w, "--nbw-num": nameData.boxNarrow.w } as CSSProperties}
+          >
+            <RansomName data-collage-name="" />
+          </h1>
 
-              <div className="flex items-center gap-6 mt-8">
-                {heroLinks.map(({ label, href, external }) => {
-                  const content = (
-                    <>
-                      {label}
-                      <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </>
-                  )
-                  const className =
-                    "group inline-flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-white/50 hover:text-white transition-colors"
-                  return external ? (
-                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={className}>
-                      {content}
-                    </a>
-                  ) : (
-                    <Link key={label} href={href} className={className}>
-                      {content}
-                    </Link>
-                  )
-                })}
-              </div>
-            </div>
-
-            <div className="flex justify-center">
-              <div className="relative w-[220px] h-[220px] md:w-80 md:h-80 flex items-center justify-center">
-                <BinaryGlobe size={globeSize} />
-              </div>
-            </div>
-          </div>
-        </motion.section>
-
-        <motion.section variants={item} data-reveal className="space-y-12 md:space-y-16">
-          <div className="flex items-center gap-5">
-            <h2 className="text-2xl md:text-3xl font-bold">featured works</h2>
-            <div className="h-px flex-1 bg-white/10" aria-hidden="true" />
+          <div className="collage-typed" data-arrive="" style={{ top: `${sheet.typedTop}em`, "--k": strips.strips.length } as CSSProperties}>
+            <PaperStrip as="p" seedText="cs + ai at waterloo" typed rot={-1}>
+              cs + ai at waterloo. engineer at shopify.
+            </PaperStrip>
           </div>
 
-          <div className="space-y-14 md:space-y-20">
-            {featured.map((project) => (
-              <Link href={`/${project.slug}`} key={project.slug} className="block group">
-                <motion.article
-                  data-reveal
-                  className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center project-card"
-                  initial={{ opacity: 0, y: 32 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          <ul className="collage-strips" aria-label="Selected work">
+            {strips.strips.map((s, k) => {
+              const p = bySlug[s.key]
+              return (
+                <li
+                  key={s.key}
+                  className="collage-pk"
+                  data-arrive=""
+                  data-side={k < 3 ? "top" : "bottom"}
+                  style={{ left: `${s.cx - s.w / 2}em`, top: `${s.cy - s.h / 2}em`, "--k": k } as CSSProperties}
                 >
-                  <div className="order-2 md:order-1 space-y-3">
-                    <div className="text-sm">
-                      <span className="text-gold font-medium">{project.year}</span>
-                      <span className="text-white/40"> · {project.type}</span>
-                    </div>
-                    <h3 className="text-2xl md:text-3xl font-bold">{project.title}</h3>
-                    <p className="text-white/70 leading-relaxed text-pretty max-w-md">{project.summary}</p>
-                    {project.stat && (
-                      <div className="flex items-center gap-3 text-sm text-white pt-1">
-                        <span className="h-px w-4 bg-gold" aria-hidden="true" />
-                        {project.stat}
-                      </div>
-                    )}
-                    <div className="flex items-center gap-2 text-white/50 group-hover:text-white transition-colors pt-2">
-                      <span className="text-xs uppercase tracking-[0.18em]">view experience</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </div>
-                  </div>
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-white/10 order-1 md:order-2 transition-colors duration-300 group-hover:border-white/25">
-                    <Image
-                      src={project.image}
-                      alt={`${project.title} preview`}
-                      fill
-                      sizes="(min-width: 768px) 45vw, 100vw"
-                      className={`${project.imageFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
-                    />
-                  </div>
-                </motion.article>
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex justify-center pt-4">
-            <Link
-              href="/experiences"
-              className="group inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-white/50 hover:text-white transition-colors"
-            >
-              all experiences
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </motion.section>
-      </motion.div>
+                  <Link href={`/${s.key}`} aria-label={`${s.word}${p?.stat ? `: ${p.stat}` : ""}`}>
+                    <CollageStrip s={s} />
+                    <span className="collage-cap" aria-hidden="true">
+                      {p ? `${p.year}. ${(p.stat ?? p.title).split(" · ")[0]}` : ""}
+                    </span>
+                    <span className="collage-photo" aria-hidden="true">
+                      <Image src={s.photo} alt="" width={500} height={312} sizes="250px" />
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </div>
     </>
   )
 }

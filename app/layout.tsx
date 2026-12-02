@@ -1,6 +1,5 @@
 import type React from "react";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/navigation";
 import SiteFooter from "@/components/site-footer";
@@ -8,21 +7,8 @@ import CommandMenu from "@/components/command-menu";
 import MotionProvider from "@/components/motion-provider";
 import { Analytics } from "@vercel/analytics/react";
 import { getExperiences } from "@/lib/projects";
-
-// Self-hosted so builds never depend on fetching from Google Fonts
-const spaceGrotesk = localFont({
-  src: "../assets/fonts/space-grotesk-latin-700-normal.woff2",
-  weight: "700",
-  variable: "--font-space-grotesk",
-});
-
-const dmSans = localFont({
-  src: [
-    { path: "../assets/fonts/dm-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../assets/fonts/dm-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-dm-sans",
-});
+// Self-hosted, so builds never depend on fetching from Google Fonts
+import { fontVariables } from "@/lib/collage/fonts";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.armaan.world"),
@@ -148,7 +134,7 @@ const jsonLd = {
   ],
 };
 
-// Runs before first paint so returning visitors never see a flash of the intro
+// Runs before first paint so returning visitors (and anyone who prefers reduced motion) never see the intro
 const introScript = `try{if(sessionStorage.getItem("hasVisited")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-intro-seen","")}catch(e){document.documentElement.setAttribute("data-intro-seen","")}`;
 
 export default function RootLayout({
@@ -161,18 +147,18 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
-          <style>{`.intro-overlay{display:none}[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.intro-overlay{display:none}[data-collage-name],[data-arrive]{visibility:visible!important}`}</style>
         </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${spaceGrotesk.variable} ${dmSans.variable} font-dm-sans bg-black text-white antialiased`}>
+      <body className={`${fontVariables} font-sans antialiased`}>
         <MotionProvider>
-          <div className="min-h-screen max-w-screen-xl mx-auto px-6 md:px-12 lg:px-24 flex flex-col">
-            <Navigation />
-            <main className="pt-24 flex-1">{children}</main>
+          <div className="site">
+            <Navigation workSlugs={getExperiences().map((e) => e.slug)} />
+            <main className="site-main">{children}</main>
             <SiteFooter />
           </div>
           <CommandMenu

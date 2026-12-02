@@ -52,10 +52,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  icons: {
-    icon: "/favicon-rbg.png",
-    apple: "/favicon-rbg.png",
-  },
+  // Icons come from app/favicon.ico, app/icon.svg and app/apple-icon.png
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -86,7 +83,7 @@ const jsonLd = {
   "@type": "Person",
   name: "Armaan Gupta",
   url: "https://www.armaan.world",
-  image: "https://www.armaan.world/favicon-rbg.png",
+  image: "https://www.armaan.world/apple-icon.png",
   jobTitle: "Software Engineer",
   description:
     "Software Engineer studying Computer Science & AI at University of Waterloo. Building innovative solutions in AI, cloud infrastructure, and full-stack development.",

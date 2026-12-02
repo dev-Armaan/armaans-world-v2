@@ -1,18 +1,18 @@
+import Image from "next/image"
 import { seedOf, stripPolygon } from "@/lib/collage/paper"
 
-// watched.earth in the press, cut straight out of the pages that covered it
-const T3N = {
-  href: "https://t3n.de/news/satelliten-orbit-tool-1772584/",
-  date: "15.11.2026",
-  headline: "Diese Webseite zeigt dir, welche Satelliten über deinen Wohnort geflogen sind",
-  label: "t3n Magazin, 15 November 2026: “This website shows you which satellites flew over where you live” (in German)",
+// watched.earth in the news: the Waterloo story, clipped out of the page, with CBC's piece pinned to it
+const STORY = {
+  href: "https://cs.uwaterloo.ca/news/waterloo-computer-science-students-satellite-platform",
+  source: "University of Waterloo",
+  date: "18.11.2026",
+  headline: "Waterloo computer science student’s satellite platform attracts global audience",
+  label: "University of Waterloo news, 18 November 2026: Waterloo computer science student’s satellite platform attracts global audience",
 }
 
-const HN = {
-  href: "https://news.ycombinator.com/item?id=50428907",
-  title: "Show HN: Every satellite that passed over any place this week, and its photos",
-  meta: "503 points · 89 comments",
-  label: "Show HN on Hacker News: 503 points, 89 comments",
+const CBC = {
+  href: "https://www.cbc.ca/player/play/video/9.7426784",
+  label: "CBC News video, 19 November 2026: UW student creates website that shows time-lapse satellite images",
 }
 
 const tear = (seed: string, torn: string) => ({ clipPath: stripPolygon(seedOf(seed), torn).poly })
@@ -20,22 +20,21 @@ const tear = (seed: string, torn: string) => ({ clipPath: stripPolygon(seedOf(se
 export default function PressClippings() {
   return (
     <div className="press">
-      <a href={T3N.href} target="_blank" rel="noopener noreferrer" className="press-cut press-t3n" aria-label={T3N.label}>
-        <span className="press-sheet" aria-hidden="true" style={tear("t3n-clip", "b")}>
+      <a href={STORY.href} target="_blank" rel="noopener noreferrer" className="press-cut press-story" aria-label={STORY.label}>
+        <span className="press-sheet" aria-hidden="true" style={tear("uw-clip", "b")}>
           <span className="press-mast">
-            <b>t3n</b>
-            <span>{T3N.date}</span>
+            <b>{STORY.source}</b>
+            <span>{STORY.date}</span>
           </span>
-          <span className="press-headline">{T3N.headline}</span>
+          <span className="press-photo">
+            <Image src="/press/uwaterloo-watched.webp" alt="" width={960} height={720} sizes="320px" />
+          </span>
+          <span className="press-headline">{STORY.headline}</span>
         </span>
       </a>
-      <a href={HN.href} target="_blank" rel="noopener noreferrer" className="press-cut press-hn" aria-label={HN.label}>
-        <span className="press-sheet" aria-hidden="true" style={tear("hn-clip", "r")}>
-          <span className="press-bar">Hacker News</span>
-          <span className="press-hn-title">
-            {HN.title} <small>(watched.earth)</small>
-          </span>
-          <span className="press-hn-meta">{HN.meta}</span>
+      <a href={CBC.href} target="_blank" rel="noopener noreferrer" className="press-cut press-cbc" aria-label={CBC.label}>
+        <span className="press-sheet" aria-hidden="true" style={tear("cbc-clip", "r")}>
+          <span className="press-play">▶</span> cbc news
         </span>
       </a>
     </div>

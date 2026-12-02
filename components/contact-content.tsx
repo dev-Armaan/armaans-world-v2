@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import PaperStrip from "@/components/collage/paper-strip"
-import Postage from "@/components/collage/postage"
+import RansomNote from "@/components/collage/ransom-note"
 import { email, socials } from "@/lib/site"
 
 const channels = [
@@ -31,15 +31,10 @@ export default function ContactContent() {
         <PaperStrip as="h1" seedText="contact" face="fredoka" paper="sky" rot={-1.5} torn="l" className="page-title">
           contact
         </PaperStrip>
-        <aside className="page-aside">
-          <Postage />
-        </aside>
+        <a href={`mailto:${email}`} className="page-aside say-hi" aria-label={`Say hi: email ${email}`}>
+          <RansomNote text="say hi" />
+        </a>
       </header>
-      <p className="contact-line">
-        <PaperStrip seedText="say hi" typed rot={-0.8}>
-          building something, or hiring for summer 2027? say hi.
-        </PaperStrip>
-      </p>
 
       <ul className="channels">
         {channels.map(({ label, handle, href }) => {

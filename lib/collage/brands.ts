@@ -19,7 +19,7 @@ const SWATCHES: Record<string, Swatch> = {
   ford: { paper: "#003478", ink: "#FFFFFF" }, // the blue oval
   arxivisual: { paper: "#B31B1B", ink: "#FFFFFF" }, // arXiv red
   cagefantasy: { paper: "#0D1014", ink: "#D73A31", accent: "#EB5148" }, // red corner, night card
-  baba: { paper: "#7D90B7", ink: "#F9F9F2" }, // the cream wordmark on its periwinkle sky
+  baba: { paper: "#F7F6F2", ink: "#193486", accent: "#193486" }, // the navy wordmark on white
   watonomous: { paper: "#1F5D96", ink: "#FFFFFF" }, // the blue badge
   govcanada: { paper: "#E62337", ink: "#FFFFFF" }, // the flag in the Canada wordmark
   assembl3d: { paper: "#F7F7F5", ink: "#111111", accent: "#ECE9E2" }, // black on white

@@ -22,13 +22,10 @@ export default function ExperiencesContent({ experiences }: { experiences: Exper
   return (
     <div className="page">
       <header className="page-head">
-        <div>
-          <PaperStrip as="h1" seedText="work" face="alfa" paper="mustard" rot={-2} torn="r" className="page-title">
-            work
-          </PaperStrip>
-          <p className="page-lede">internships, projects and programs, newest first.</p>
-        </div>
-        <aside className="page-aside" aria-label="watched.earth in the press">
+        <PaperStrip as="h1" seedText="work" face="alfa" paper="mustard" rot={-2} torn="r" className="page-title">
+          work
+        </PaperStrip>
+        <aside className="page-aside press-aside" aria-label="watched.earth in the news">
           <PressClippings />
         </aside>
       </header>

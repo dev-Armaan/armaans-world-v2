@@ -82,12 +82,13 @@ interface ExperienceDetailContentProps {
   project: Project
   title: string
   face: Face
-  paper: string
+  /** the project's brand paper and ink */
+  colors: { paper: string; ink: string }
   previous: ProjectLink | null
   next: ProjectLink | null
 }
 
-export default function ExperienceDetailContent({ project, title, face, paper, previous, next }: ExperienceDetailContentProps) {
+export default function ExperienceDetailContent({ project, title, face, colors, previous, next }: ExperienceDetailContentProps) {
   return (
     <article className="page">
       <Link href="/experiences" className="inline-flex items-center gap-2 text-[14px] text-[var(--dust)] hover:text-[var(--ink)] transition-colors">
@@ -101,7 +102,7 @@ export default function ExperienceDetailContent({ project, title, face, paper, p
             as="h1"
             seedText={title}
             face={face}
-            paper={paper}
+            colors={colors}
             rot={-1.5}
             torn="b"
             className="detail-title"
@@ -168,7 +169,7 @@ export default function ExperienceDetailContent({ project, title, face, paper, p
         {previous ? (
           <Link href={`/${previous.slug}`}>
             previous
-            <span style={{ ...FACE_CSS[previous.face] }}>{previous.title}</span>
+            <span style={{ ...FACE_CSS[previous.face], color: previous.color }}>{previous.title}</span>
           </Link>
         ) : (
           <span />
@@ -176,7 +177,7 @@ export default function ExperienceDetailContent({ project, title, face, paper, p
         {next && (
           <Link href={`/${next.slug}`} className="text-right">
             next
-            <span style={{ ...FACE_CSS[next.face] }}>{next.title}</span>
+            <span style={{ ...FACE_CSS[next.face], color: next.color }}>{next.title}</span>
           </Link>
         )}
       </nav>

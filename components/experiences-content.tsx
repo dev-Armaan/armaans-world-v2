@@ -2,6 +2,7 @@ import type { CSSProperties } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import PaperStrip from "@/components/collage/paper-strip"
+import PressClippings from "@/components/collage/press-clippings"
 import { FACE_CSS, type Face } from "@/lib/collage/face-css"
 
 export type ExperienceRow = {
@@ -20,10 +21,17 @@ export type ExperienceRow = {
 export default function ExperiencesContent({ experiences }: { experiences: ExperienceRow[] }) {
   return (
     <div className="page">
-      <PaperStrip as="h1" seedText="work" face="alfa" paper="mustard" rot={-2} torn="r" className="page-title">
-        work
-      </PaperStrip>
-      <p className="page-lede">internships, projects and programs, newest first.</p>
+      <header className="page-head">
+        <div>
+          <PaperStrip as="h1" seedText="work" face="alfa" paper="mustard" rot={-2} torn="r" className="page-title">
+            work
+          </PaperStrip>
+          <p className="page-lede">internships, projects and programs, newest first.</p>
+        </div>
+        <aside className="page-aside" aria-label="watched.earth in the press">
+          <PressClippings />
+        </aside>
+      </header>
 
       <ol className="work-list">
         {experiences.map((e) => (

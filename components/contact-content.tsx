@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import PaperStrip from "@/components/collage/paper-strip"
+import Postage from "@/components/collage/postage"
 import { email, socials } from "@/lib/site"
 
 const channels = [
@@ -26,9 +27,14 @@ export default function ContactContent() {
 
   return (
     <div className="page">
-      <PaperStrip as="h1" seedText="contact" face="fredoka" paper="sky" rot={-1.5} torn="l" className="page-title">
-        contact
-      </PaperStrip>
+      <header className="page-head">
+        <PaperStrip as="h1" seedText="contact" face="fredoka" paper="sky" rot={-1.5} torn="l" className="page-title">
+          contact
+        </PaperStrip>
+        <aside className="page-aside">
+          <Postage />
+        </aside>
+      </header>
       <p className="contact-line">
         <PaperStrip seedText="say hi" typed rot={-0.8}>
           building something, or hiring for summer 2027? say hi.

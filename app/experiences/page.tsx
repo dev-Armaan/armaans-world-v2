@@ -39,16 +39,20 @@ export const metadata: Metadata = {
 };
 
 export default function Experiences() {
-  const experiences = getExperiences().map((p) => ({
-    slug: p.slug,
-    title: p.shortTitle ?? p.title,
-    summary: p.summary,
-    type: p.type,
-    year: p.year.split("–")[0].trim(),
-    image: p.cardImage ?? p.image,
-    imageFit: p.imageFit ?? "cover",
-    ...variantOf(p.slug),
-  }));
+  const experiences = getExperiences().map((p) => {
+    const { face, text } = variantOf(p.slug);
+    return {
+      slug: p.slug,
+      title: p.shortTitle ?? p.title,
+      summary: p.summary,
+      type: p.type,
+      year: p.year.split("–")[0].trim(),
+      image: p.cardImage ?? p.image,
+      imageFit: p.imageFit ?? "cover",
+      face,
+      color: text,
+    };
+  });
 
   return <ExperiencesContent experiences={experiences} />;
 }

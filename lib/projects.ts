@@ -323,8 +323,7 @@ export const projectsData: Record<string, Project> = {
     summary: "winner @ tartanhacks '26. turns research papers into visual stories with 3blue1brown-style animations",
     stat: "10M+ views · 100K+ users",
     tags: ["next.js", "fastapi", "claude", "manim", "modal.com", "elevenlabs", "dedalus sdk"],
-    imageFit: "contain",
-    image: "/arx-logo.png",
+    image: "/arxivisual-attention.webp",
     repoUrl: "https://github.com/rajshah6/arXivisual",
     demoUrl: "https://arxivisual.org",
     contents: [

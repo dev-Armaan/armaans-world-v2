@@ -7,7 +7,6 @@ const links = [
   { label: "github", href: socials.github.href },
   { label: "linkedin", href: socials.linkedin.href },
   { label: "x", href: socials.x.href },
-  { label: "resume", href: "/resume" },
 ]
 
 export default function SiteFooter() {
@@ -23,17 +22,14 @@ export default function SiteFooter() {
           )
         })}
       </span>
-      <span className="foot-links">
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_MENU))}
-          className="hidden md:inline-flex items-center gap-2"
-          aria-label="Open command menu"
-        >
-          <kbd>⌘K</kbd>
-        </button>
-        <span>armaan gupta, {new Date().getFullYear()}</span>
-      </span>
+      <button
+        type="button"
+        onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_MENU))}
+        className="hidden md:inline-flex items-center gap-2"
+        aria-label="Open command menu"
+      >
+        <kbd>⌘K</kbd>
+      </button>
     </footer>
   )
 }

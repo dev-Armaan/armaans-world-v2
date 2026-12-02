@@ -73,15 +73,19 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
   }
 
   const { previous, next } = getAdjacentProjects(slug);
-  const link = (p: typeof previous) => (p ? { slug: p.slug, title: p.shortTitle ?? p.title, ...variantOf(p.slug) } : null);
-  const { face, paper } = variantOf(slug);
+  const link = (p: typeof previous) => {
+    if (!p) return null;
+    const { face, text } = variantOf(p.slug);
+    return { slug: p.slug, title: p.shortTitle ?? p.title, face, color: text };
+  };
+  const { face, paper, ink } = variantOf(slug);
 
   return (
     <ExperienceDetailContent
       project={project}
       title={project.shortTitle ?? project.title}
       face={face}
-      paper={paper}
+      colors={{ paper, ink }}
       previous={link(previous)}
       next={link(next)}
     />

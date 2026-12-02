@@ -9,7 +9,6 @@ export const socials = {
 export const pages = [
   { path: "/", label: "home" },
   { path: "/experiences", label: "work" },
-  { path: "/about", label: "about" },
   { path: "/contact", label: "contact" },
 ];
 

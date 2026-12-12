@@ -1,0 +1,4 @@
+# iOS Safari ignores the HTML `download` attribute and opens PDFs inline; octet-stream forces the download prompt.
+/api/resume
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="Armaan_Gupta_Resume.pdf"

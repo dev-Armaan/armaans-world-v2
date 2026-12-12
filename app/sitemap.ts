@@ -40,3 +40,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...staticPages, ...experiencePages];
 }
 
+
+export const dynamic = "force-static";

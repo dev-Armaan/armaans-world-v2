@@ -128,14 +128,10 @@ export const projectsData: Record<string, Project> = {
     repoUrl: "https://github.com/dev-Armaan/satellites",
     demoUrl: "https://www.watched.earth",
     contents: [
-      "3,000,000+ users, 1,000,000 in the first week",
-      "500+ points on hacker news",
-      "a pass search that can't skip a pass",
-      "17,000 satellites animated on the gpu",
-      "orbit maths runs in your browser",
+      "17,000 satellites, live",
       "time-lapses back to 1984",
       "20 languages",
-      "open source, 400+ github stars",
+      "400+ github stars",
     ],
     descriptionBlocks: [
       {

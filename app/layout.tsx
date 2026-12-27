@@ -5,7 +5,6 @@ import Navigation from "@/components/navigation";
 import SiteFooter from "@/components/site-footer";
 import CommandMenu from "@/components/command-menu";
 import MotionProvider from "@/components/motion-provider";
-import { Analytics } from "@vercel/analytics/react";
 import { getExperiences } from "@/lib/projects";
 // Self-hosted, so builds never depend on fetching from Google Fonts
 import { fontVariables } from "@/lib/collage/fonts";
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Armaan Gupta",
   },
   description:
-    "Armaan Gupta - Software Engineer studying Computer Science & AI at University of Waterloo. Software engineer at Shopify, previously at Ford, Baba, and WATonomous.",
+    "Armaan Gupta - Software Engineer studying Computer Science & AI at University of Waterloo. Software engineer at Shopify and creator of watched.earth, previously at Ford, Baba, and WATonomous.",
   keywords: [
     "Armaan Gupta",
     "Armaan",
@@ -29,6 +28,8 @@ export const metadata: Metadata = {
     "Waterloo Intern",
     "Waterloo Co-op",
     "Shopify",
+    "watched.earth",
+    "arXivisual",
     "Computer Science",
     "Machine Learning",
     "Full Stack Developer",
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     siteName: "Armaan Gupta - Portfolio",
     title: "Armaan Gupta | Software Engineer & AI Developer",
     description:
-      "Armaan Gupta - Software Engineer studying Computer Science & AI at University of Waterloo. Software engineer at Shopify, previously at Ford, Baba, and WATonomous.",
+      "Armaan Gupta - Software Engineer studying Computer Science & AI at University of Waterloo. Software engineer at Shopify and creator of watched.earth, previously at Ford, Baba, and WATonomous.",
   },
   twitter: {
     card: "summary_large_image",
@@ -86,29 +87,13 @@ const jsonLd = {
   image: "https://www.armaan.world/apple-icon.png",
   jobTitle: "Software Engineer",
   description:
-    "Software Engineer studying Computer Science & AI at University of Waterloo. Building innovative solutions in AI, cloud infrastructure, and full-stack development.",
-  worksFor: [
-    {
-      "@type": "Organization",
-      name: "Shopify",
-      url: "https://www.shopify.com",
-    },
-    {
-      "@type": "Organization",
-      name: "Ford Motor Company",
-      url: "https://www.ford.com",
-    },
-    {
-      "@type": "Organization",
-      name: "Baba",
-    },
-    {
-      "@type": "Organization",
-      name: "WATonomous",
-      url: "https://watonomous.ca",
-    },
-  ],
-  alumniOf: {
+    "Software Engineer studying Computer Science & AI at University of Waterloo. Creator of watched.earth, which shows every satellite that passed over any place on Earth in the last week.",
+  worksFor: {
+    "@type": "Organization",
+    name: "Shopify",
+    url: "https://www.shopify.com",
+  },
+  affiliation: {
     "@type": "CollegeOrUniversity",
     name: "University of Waterloo",
     url: "https://uwaterloo.ca",
@@ -167,7 +152,6 @@ export default function RootLayout({
             }))}
           />
         </MotionProvider>
-        <Analytics />
       </body>
     </html>
   );

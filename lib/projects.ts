@@ -123,7 +123,7 @@ export const projectsData: Record<string, Project> = {
     type: "project",
     summary: "see every public satellite image of earth",
     stat: "1M+ users in the first week · 500+ points on hacker news",
-    tags: ["typescript", "react", "three.js", "webgl", "web workers", "cloudflare workers", "supabase"],
+    tags: ["typescript", "react", "three.js", "webgl", "web workers", "cloudflare workers", "durable objects", "supabase"],
     image: "/watched-hero.jpg",
     repoUrl: "https://github.com/dev-Armaan/satellites",
     demoUrl: "https://www.watched.earth",
@@ -133,7 +133,9 @@ export const projectsData: Record<string, Project> = {
       "a pass search that can't skip a pass",
       "17,000 satellites animated on the gpu",
       "orbit maths runs in your browser",
-      "open source, 300+ github stars",
+      "time-lapses back to 1984",
+      "20 languages",
+      "open source, 400+ github stars",
     ],
     descriptionBlocks: [
       {
@@ -153,7 +155,7 @@ export const projectsData: Record<string, Project> = {
       {
         type: "text",
         content:
-          "i built it solo and open sourced the whole thing. it picked up 500+ points on hacker news and crossed 1,000,000 users in its first week, which is still a little hard to wrap my head around.",
+          "i built it solo and open sourced the whole thing. it picked up 500+ points on hacker news and crossed 1,000,000 users in its first week, then cbc, fox news, deutsche welle and la nación wrote about it, which is still a little hard to wrap my head around.",
       },
       {
         type: "text",
@@ -172,19 +174,24 @@ export const projectsData: Record<string, Project> = {
           },
           {
             src: "/watched-timelapse.webp",
-            alt: "A time-lapse of Egypt's New Administrative Capital from 2015 to 2026, bare desert turning into a grid of districts and ring roads",
-            width: 576,
-            height: 576,
+            alt: "A time-lapse of the Dubai coast from 1984 to 2026: open sea and desert until 2002, when the outline of Palm Jumeirah appears in the water, then the finished island with the city filling in behind it",
+            width: 640,
+            height: 640,
             animated: true,
           },
         ],
         caption:
-          "a pass replayed the way the camera recorded it, and eleven years of egypt's new capital rising out of the desert",
+          "a pass replayed the way the camera recorded it, and palm jumeirah showing up in the sea, 1984 to 2026. landsat: usgs, and modified copernicus sentinel data",
       },
       {
         type: "text",
         content:
-          "finding the passes is half of it. the other half is matching each one to a real photo in the public archives: sentinel-2, landsat, sentinel-1 radar, and nasa's and eumetsat's weather imagery. that's trickier than it sounds, because an archive's timestamp isn't when the satellite was over you, it's when it started recording the strip, up to 7 minutes earlier. every photo also gets cut on the same grid in the satellite's own pixels, so nothing is warped and eleven years of time-lapse frames line up with no alignment step.",
+          "the newest part is going back in time. search a place and, where the archive has enough clear photos, you get it then and now, side by side, and a time-lapse running back to the 1980s: a clear look about every three years, always the same 15 km square, in the same season. no single satellite has been up that long, so the loop starts on landsat 5 and hands over to sentinel-2. that meant matching the colours of cameras built decades apart, and telling a cloud from a city that wasn't there last time.",
+      },
+      {
+        type: "text",
+        content:
+          "finding the passes is half of it. the other half is matching each one to a real photo in the public archives: sentinel-2, landsat, sentinel-1 radar, and nasa's and eumetsat's weather imagery. that's trickier than it sounds, because an archive's timestamp isn't when the satellite was over you, it's when it started recording the strip, up to 7 minutes earlier. every photo also gets cut on the same grid in the satellite's own pixels, so nothing is warped, and the yearly time-lapse since 2015 lines up with no alignment step.",
       },
       {
         type: "text",
@@ -209,7 +216,12 @@ export const projectsData: Record<string, Project> = {
       {
         type: "text",
         content:
-          "doing the heavy lifting on your device also means the backend gets to stay tiny: a handful of functions on a cloudflare worker and a locked-down supabase database that can only do four things. that's a nice property to have when a million people show up in a week. lookups are stored as 10 km cells and raw events are deleted after 48 hours, because a site about being watched probably shouldn't be watching you.",
+          "doing the heavy lifting on your device also means the backend gets to stay tiny: a few small functions on a cloudflare worker and a locked-down supabase database. that's a nice property to have when a million people show up in a week. usage events wait in a durable object and get written in batches every ten seconds, so a spike doesn't land on the database all at once. searches are stored as 10 km cells and raw events are gone after about 48 hours, because a site about being watched probably shouldn't be watching you.",
+      },
+      {
+        type: "text",
+        content:
+          "people showed up from everywhere, so it now speaks 20 languages, from arabic to thai to vietnamese. each one has its own style guide, and the type is tuned per script instead of borrowed from english. it's all static files, so nothing gets translated while you wait.",
       },
       {
         type: "gallery",
@@ -936,41 +948,42 @@ export const projectsData: Record<string, Project> = {
   },
   v2world: {
     title: "Armaan's World [v2]",
-    subtitle: "second iteration of my personal website",
-    year: "2025",
+    subtitle: "my portfolio, cut out of magazines",
+    year: "2025 – 2026",
     type: "project",
     summary: "the site you are on right now",
-    tags: ["react", "next.js", "typescript", "tailwind", "vercel"],
+    tags: ["react", "next.js", "typescript", "tailwind", "framer motion", "cloudflare"],
     repoUrl: "https://github.com/dev-Armaan/armaans-world-v2",
-    image: "/aworld.png",
+    image: "/aworld-collage.jpg",
     contents: [
-      "modern & responsive ui",
-      "optimized performance",
+      "ransom-note intro, 41 typefaces",
+      "every project in its own brand's type",
       "⌘k command menu",
-      "cross-device compatibility",
+      "fully static, no server",
     ],
     descriptionBlocks: [
       {
         type: "text",
         content:
-          "you're on it right now! this is the second iteration of my personal portfolio website, designed with a sleek, modern, and fully responsive user interface. built using typescript, react, next.js, and tailwind css, the site provides a seamless experience across all devices while maintaining optimized performance. it serves as a central hub to showcase my skills, past experiences, projects, and more, offering an interactive and intuitive browsing experience.",
+          "you're on it right now! in december 2026 i rebuilt this site as a cut-paper collage. the intro is a nod to the loki title sequence: my name flickers through 41 typefaces and scraps of paper, one letter at a time, until it lands on the same clippings as my github readme.",
       },
       {
         type: "text",
         content:
-          "pages are server-rendered with next.js, so they load fast and show up properly in search, and there's a ⌘k menu for jumping anywhere on the site. deployed on vercel, the site benefits from automatic optimizations and a globally distributed network for minimal load times.",
+          "every project gets its brand's colours and, where i could match it, the font from its logo. if the real one isn't free, it gets the closest open-licence match. there's also a ⌘k menu for jumping anywhere.",
       },
       {
         type: "image",
         src: "/aworld3.png",
-        alt: "Armaan's world v2 screenshot",
+        alt: "The previous design of Armaan's World v2",
         width: 2000,
         height: 1299,
+        caption: "what it looked like before the scissors",
       },
       {
         type: "text",
         content:
-          "beyond aesthetics, this portfolio emphasizes functionality and accessibility, ensuring a smooth experience whether viewed on a desktop, tablet, or mobile device. with a focus on performance, responsiveness, and a refined ui, this iteration of my portfolio represents a polished, professional, and interactive showcase of my work.",
+          "under the hood it's next.js exported to plain files and served by cloudflare, so there's no server to run. fonts are self-hosted, and the intro plays once per visit, or not at all if you've asked your device for less motion.",
       },
     ],
   },

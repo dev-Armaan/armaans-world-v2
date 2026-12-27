@@ -72,11 +72,10 @@ export const projectsData: Record<string, Project> = {
     tags: ["billing", "tax", "distributed systems", "financial infrastructure", "shadow traffic", "load testing"],
     image: "/shopify-wordmark-dark.webp",
     contents: [
-      "distributed tax pipeline fix",
-      "global billing infrastructure",
-      "shadow traffic & cutover controls",
-      "load testing before launch",
-      "financial infrastructure at scale",
+      "99.99%+ billing accuracy",
+      "69.5% of us transactions",
+      "79,700+ filings a year",
+      "shadow traffic rollouts",
     ],
     descriptionBlocks: [
       {
@@ -336,11 +335,9 @@ export const projectsData: Record<string, Project> = {
     demoUrl: "https://arxivisual.org",
     contents: [
       "tartanhacks '26 winner",
-      "multi-agent ai pipeline",
-      "3blue1brown-style animations",
-      "serverless manim rendering",
-      "interactive scrollytelling ui",
-      "real-time documentation via dedalus sdk",
+      "7 ai agents",
+      "98% of papers parsed",
+      "3blue1brown-style animation",
     ],
     descriptionBlocks: [
       {
@@ -450,11 +447,9 @@ export const projectsData: Record<string, Project> = {
     tags: ["c++", "docker", "java", "spring boot", "kafka", "datadog", "kubernetes"],
     image: "/ford.jpg",
     contents: [
-      "automated order validation & persistence",
-      "distributed systems instrumentation",
-      "datadog apm integration",
-      "pipeline architecture & design",
-      "performance optimization & monitoring",
+      "order pipelines in c++",
+      "tracing with datadog",
+      "kafka & kubernetes",
     ],
     descriptionBlocks: [
       {
@@ -504,11 +499,9 @@ export const projectsData: Record<string, Project> = {
     tags: ["full-stack", "ai integration", "healthcare", "product development"],
     image: "/baba-logo.webp",
     contents: [
-      "care-center search platform",
-      "prescription intelligence engine",
-      "programmatic seo & geospatial queries",
-      "sqlalchemy & supabase",
-      "core infrastructure",
+      "40,000+ care facilities",
+      "10,000+ visits in weeks",
+      "every fda-approved drug",
     ],
     descriptionBlocks: [
       {
@@ -573,11 +566,10 @@ export const projectsData: Record<string, Project> = {
     repoUrl: "https://github.com/rajshah6/assembl3D",
     demoUrl: "https://devpost.com/software/assembl3d",
     contents: [
-      "intelligent pdf scraping & processing",
-      "ai vision analysis with gemini",
-      "interactive 3d visualization",
-      "real-time assembly chatbot",
-      "50+ product library",
+      "built at cal hacks 12.0",
+      "50+ ikea products",
+      "manuals read by gemini",
+      "step-by-step 3d",
     ],
     descriptionBlocks: [
       {
@@ -646,11 +638,9 @@ export const projectsData: Record<string, Project> = {
     repoUrl: "https://github.com/dev-Armaan/vehicle-tracker",
     demoUrl: "https://youtu.be/S-3mQ_zNbvw",
     contents: [
-      "object detection & tracking",
-      "speed estimation",
-      "vehicle classification",
-      "customizable configuration",
-      "video processing & analytics",
+      "speed in km/h",
+      "cars vs trucks",
+      "any camera angle",
     ],
     descriptionBlocks: [
       {
@@ -698,11 +688,9 @@ export const projectsData: Record<string, Project> = {
     tags: ["docker", "kubernetes", "slurm", "cloud-native apis", "microservices", "hpc"],
     image: "/wato.png",
     contents: [
-      "automated power outage notification system",
-      "cloud-native apis & automation scripts",
-      "slurm & kubernetes integration",
-      "containerized microservices",
-      "hpc cluster deployment",
+      "80% shorter reporting delays",
+      "slurm & kubernetes",
+      "hpc clusters",
     ],
     descriptionBlocks: [
       {
@@ -759,11 +747,9 @@ export const projectsData: Record<string, Project> = {
     imageFit: "contain",
     image: "/gov2.png",
     contents: [
-      "climate reanalysis model pipeline",
-      "ml-based interpolation techniques",
-      "interactive web tool development",
-      "data visualization & exploration",
-      "automated deployments & ci/cd",
+      "40+ years of climate data",
+      "50+ weather stations",
+      "16 datasets",
     ],
     descriptionBlocks: [
       {
@@ -819,11 +805,9 @@ export const projectsData: Record<string, Project> = {
     image: "/asd.png",
     repoUrl: "https://github.com/dev-Armaan/autism-prediction",
     contents: [
-      "dataset tuning",
-      "data visualization",
-      "supervised learning",
-      "hyperparameter tuning",
-      "model evaluation",
+      "trained on kaggle data",
+      "random forest & decision tree",
+      "tuned with grid search",
     ],
     descriptionBlocks: [
       {
@@ -891,11 +875,10 @@ export const projectsData: Record<string, Project> = {
     repoUrl: "https://github.com/dev-Armaan/ai-interviewer",
     demoUrl: "https://preppal.work",
     contents: [
-      "genai questions",
+      "ai mock interviews",
       "eye tracking",
+      "spoken answers, transcribed",
       "progress dashboard",
-      "24/7 accessibility",
-      "genai feedback & analytics",
     ],
     descriptionBlocks: [
       {
@@ -952,10 +935,10 @@ export const projectsData: Record<string, Project> = {
     repoUrl: "https://github.com/dev-Armaan/armaans-world-v2",
     image: "/aworld-collage.jpg",
     contents: [
-      "ransom-note intro, 41 typefaces",
-      "every project in its own brand's type",
-      "⌘k command menu",
-      "fully static, no server",
+      "ransom-note intro",
+      "41 typefaces",
+      "⌘k menu",
+      "no server",
     ],
     descriptionBlocks: [
       {
@@ -992,10 +975,9 @@ export const projectsData: Record<string, Project> = {
     tags: ["react", "next.js", "typescript", "aws", "npm"],
     image: "/landingx.png",
     contents: [
-      "app development",
-      "client & team communication",
-      "performance optimization",
-      "cross-device compatibility",
+      "95% client retention",
+      "load times cut up to 30%",
+      "react & three.js",
     ],
     descriptionBlocks: [
       {
@@ -1049,11 +1031,9 @@ export const projectsData: Record<string, Project> = {
     cardImage: "/cninjas-dark.webp",
     image: "/cninjas2.png",
     contents: [
-      "curriculum development",
-      "game development",
-      "code reviews",
-      "collaboration with cross-functional teams",
-      "edtech integration",
+      "roblox games in lua",
+      "30% more engagement",
+      "beginner to intermediate",
     ],
     descriptionBlocks: [
       {
@@ -1092,10 +1072,8 @@ export const projectsData: Record<string, Project> = {
     repoUrl: "https://github.com/dev-Armaan/armaans-world",
     contents: [
       "interactive 3d models",
-      "modern ui",
-      "vite tool",
-      "email functionality",
-      "aws amplify deployment",
+      "built with vite",
+      "hosted on aws",
     ],
     descriptionBlocks: [
       {
@@ -1132,10 +1110,9 @@ export const projectsData: Record<string, Project> = {
     image: "/tks.png",
     repoUrl: "https://tks.life/profile/armaan.gupta#portfolio",
     contents: [
-      "deep learning research",
-      "cnn development & optimization",
-      "technical competitions",
-      "cibc & mastercard consulting",
+      "two competition wins",
+      "99.5% text recognition",
+      "8-year strategy for cibc",
     ],
     descriptionBlocks: [
       {
@@ -1179,10 +1156,9 @@ export const projectsData: Record<string, Project> = {
     cardImage: "/hcampus-dark.webp",
     image: "/hcampus2.jpg",
     contents: [
-      "interactive learning",
-      "consumer-focused modules",
-      "cross-team collaboration",
-      "code reviews",
+      "summer camp modules",
+      "block-based coding",
+      "robotics lessons",
     ],
     descriptionBlocks: [
       {

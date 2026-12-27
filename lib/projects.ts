@@ -122,13 +122,13 @@ export const projectsData: Record<string, Project> = {
     year: "2026",
     type: "project",
     summary: "see every public satellite image of earth",
-    stat: "1M+ users in the first week · 500+ points on hacker news",
+    stat: "3M+ users · 500+ points on hacker news",
     tags: ["typescript", "react", "three.js", "webgl", "web workers", "cloudflare workers", "durable objects", "supabase"],
     image: "/watched-hero.jpg",
     repoUrl: "https://github.com/dev-Armaan/satellites",
     demoUrl: "https://www.watched.earth",
     contents: [
-      "1,000,000+ users in the first week",
+      "3,000,000+ users, 1,000,000 in the first week",
       "500+ points on hacker news",
       "a pass search that can't skip a pass",
       "17,000 satellites animated on the gpu",
@@ -155,7 +155,7 @@ export const projectsData: Record<string, Project> = {
       {
         type: "text",
         content:
-          "i built it solo and open sourced the whole thing. it picked up 500+ points on hacker news and crossed 1,000,000 users in its first week, then cbc, fox news, deutsche welle and la nación wrote about it, which is still a little hard to wrap my head around.",
+          "i built it solo and open sourced the whole thing. it picked up 500+ points on hacker news and crossed 1,000,000 users in its first week, then cbc, fox news, deutsche welle and la nación wrote about it. it has now passed 3,000,000, which is still a little hard to wrap my head around.",
       },
       {
         type: "text",
@@ -216,7 +216,7 @@ export const projectsData: Record<string, Project> = {
       {
         type: "text",
         content:
-          "doing the heavy lifting on your device also means the backend gets to stay tiny: a few small functions on a cloudflare worker and a locked-down supabase database. that's a nice property to have when a million people show up in a week. usage events wait in a durable object and get written in batches every ten seconds, so a spike doesn't land on the database all at once. searches are stored as 10 km cells and raw events are gone after about 48 hours, because a site about being watched probably shouldn't be watching you.",
+          "doing the heavy lifting on your device also means the backend gets to stay tiny: a few small functions on a cloudflare worker and a locked-down supabase database. that's a nice property to have when a million people show up in a week. usage events wait in a durable object and get written in batches every ten seconds, so a spike doesn't land on the database all at once. it has been through 2,000+ searches a minute, and 99.6% of its 3,000,000+ searches have worked. searches are stored as 10 km cells and raw events are gone after about 48 hours, because a site about being watched probably shouldn't be watching you.",
       },
       {
         type: "text",
@@ -333,7 +333,7 @@ export const projectsData: Record<string, Project> = {
     year: "2026",
     type: "project",
     summary: "won tartanhacks turning papers into 3blue1brown videos",
-    stat: "10M+ views · 100K+ users",
+    stat: "10M+ views · 1M+ users",
     tags: ["next.js", "fastapi", "claude", "manim", "modal.com", "elevenlabs", "dedalus sdk"],
     image: "/arxivisual-attention.webp",
     repoUrl: "https://github.com/rajshah6/arXivisual",
@@ -439,7 +439,7 @@ export const projectsData: Record<string, Project> = {
       {
         type: "text",
         content:
-          "it didn't stop at the hackathon either. arxivisual has since grown to 10,000,000+ views and 100,000+ users, and the dual-ingestion, 7-agent pipeline now parses 98% of the 10,000+ unique papers people have thrown at it.",
+          "it didn't stop at the hackathon either. arxivisual has since grown to 10,000,000+ views and 1,000,000+ users, and the dual-ingestion, 7-agent pipeline now parses 98% of the 10,000+ unique papers people have thrown at it.",
       },
     ],
   },
